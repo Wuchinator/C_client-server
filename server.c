@@ -34,8 +34,10 @@ int main() {
     write(STDOUT_FILENO, buf, nread);
     write(fd, buf, nread);
 
-    // close(fd);
-    // close(server);
+    sleep(1);
+
+    close(fd);
+    close(server);
 
     return 0;
 }
