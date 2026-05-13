@@ -2,8 +2,8 @@
 #include <sys/types.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <netinet/in.h>
-#include <arpa/inet.h>
+#include <unistd.h>
+#include "erproc.h"
 
 
 int Socket(int domain, int types, int protocol) {
@@ -44,22 +44,10 @@ int Accept(int sockfd, struct sockaddr *addr, socklen_t *addrlen) {
     return res;
 }
 
-
-int main() {
-    int server = Socket(AF_INET, SOCK_STREAM, 0);
-    struct sockaddr_in adr = {0};
-    
-    adr.sin_family = AF_INET;
-    adr.sin_port = htons(34543);
-    
-    Bind(server, (struct sockaddr *)
-    &adr, sizeof(adr));
-    
-    Listen(server, 5);
-    
-    socklen_t addrlen = sizeof adr;
-    int fd = Accept(server, (struct sockaddr *) &adr, &addrlen);
-
-
-    return 0;
+void Connect(int sockfd, const struct sockaddr *addr, socklen_t addrlen) {
+    int res = connect(sockfd, addr, addrlen);
+    if (res == -1) {
+        perror("Failed to connect");
+        exit(EXIT_FAILURE);
+    }
 }
